@@ -1,4 +1,4 @@
-import { FileText, Download, Calendar, Book } from "lucide-react";
+import { FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { QuestionPaper } from "@/lib/types";
 
@@ -22,18 +22,18 @@ export function PaperCard({ paper }: PaperCardProps) {
   const downloadUrl = convertDriveLink(paper.link);
 
   return (
-    <div className="flex items-center gap-4 px-3 py-3 transition-all duration-200 hover:bg-accent rounded-2xl">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card border border-border-color text-primary">
+    <div className="flex animate-fade-in-up items-center gap-4 rounded-2xl px-3 py-3 transition-all duration-200 hover:bg-accent">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-color bg-card text-primary">
         <FileText className="h-5 w-5" />
       </div>
       <div className="flex-grow">
-        <strong className="font-semibold text-base text-text-primary">{paper.title || 'Untitled'}</strong>
-        <div className="text-sm text-text-muted mt-0.5">
+        <strong className="text-base font-semibold text-text-primary">{paper.title || 'Untitled'}</strong>
+        <div className="mt-0.5 text-sm text-text-muted">
           {paper.subject || 'N/A'} &bull; {paper.year || 'N/A'}
         </div>
       </div>
       <div className="text-right">
-          <Button asChild size="default" className="h-12 w-12 p-0 rounded-full sm:w-auto sm:px-5 sm:rounded-xl">
+          <Button asChild size="default" className="h-12 w-12 rounded-full p-0 sm:w-auto sm:px-5 sm:rounded-xl">
               <a href={downloadUrl} download target="_blank" rel="noopener noreferrer">
                 <Download className="h-5 w-5" />
                 <span className="hidden sm:inline">Download</span>
