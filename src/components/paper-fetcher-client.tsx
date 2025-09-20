@@ -44,7 +44,7 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
       })
       .filter((paper) => {
         if (selectedYear === 'all') return true;
-        return paper.year === parseInt(selectedYear);
+        return String(paper.year) === selectedYear;
       })
       .filter((paper) => {
         if (selectedSubject === 'all') return true;
