@@ -44,7 +44,7 @@ export function SearchControls({
         <Input
           type="search"
           placeholder="Search by title, subject, or year"
-          className="h-12 rounded-xl border-border-color bg-input pl-12 text-base shadow-none transition-all focus:bg-background focus:shadow-md"
+          className="h-12 rounded-xl border-border bg-input pl-12 text-base shadow-inner transition-all focus:bg-background focus:shadow-md"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           aria-label="Search papers"
@@ -52,7 +52,7 @@ export function SearchControls({
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-input text-base shadow-none transition-all focus:bg-background focus:shadow-md" aria-label="Filter by subject">
+          <SelectTrigger className="h-12 w-full rounded-xl border-border bg-input text-base shadow-inner transition-all focus:bg-background focus:shadow-md" aria-label="Filter by subject">
             <SelectValue placeholder="All subjects" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
@@ -65,7 +65,7 @@ export function SearchControls({
           </SelectContent>
         </Select>
         <Select value={selectedYear} onValueChange={setSelectedYear}>
-          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-input text-base shadow-none transition-all focus:bg-background focus:shadow-md sm:w-full" aria-label="Filter by year">
+          <SelectTrigger className="h-12 w-full rounded-xl border-border bg-input text-base shadow-inner transition-all focus:bg-background focus:shadow-md sm:w-full" aria-label="Filter by year">
             <SelectValue placeholder="All years" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
@@ -77,9 +77,6 @@ export function SearchControls({
             ))}
           </SelectContent>
         </Select>
-        <Button variant="default" onClick={onRefresh} disabled={isRefreshing} className="h-12 rounded-xl text-base font-semibold w-full sm:w-auto sm:min-w-[120px]">
-          Refresh
-        </Button>
       </div>
     </div>
   );

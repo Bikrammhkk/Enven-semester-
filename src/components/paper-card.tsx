@@ -25,7 +25,7 @@ export function PaperCard({ paper, index }: PaperCardProps) {
 
   return (
     <div className="flex animate-fade-in-up items-center gap-4 rounded-2xl px-3 py-3 transition-all duration-200 hover:bg-accent" style={{ animationDelay }}>
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-color bg-muted text-primary">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-muted/50 text-primary">
         <FileText className="h-5 w-5" />
       </div>
       <div className="flex-grow overflow-hidden">
@@ -35,7 +35,7 @@ export function PaperCard({ paper, index }: PaperCardProps) {
         </div>
       </div>
       <div className="text-right">
-          <Button asChild size="default" className="h-10 w-10 rounded-full p-0 sm:h-12 sm:w-auto sm:px-5 sm:rounded-xl btn-gradient hover:opacity-90">
+          <Button asChild size="default" variant="default" className="h-10 w-10 rounded-full p-0 sm:h-12 sm:w-auto sm:px-5 sm:rounded-xl hover:opacity-90">
               <a href={downloadUrl} download target="_blank" rel="noopener noreferrer">
                 <Download className="h-5 w-5" />
                 <span className="hidden sm:inline">Download</span>
