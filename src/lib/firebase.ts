@@ -19,7 +19,7 @@ if (!getApps().length) {
     app = getApps()[0];
 }
 
-const db = getDatabase(app);
+const db = getDatabase(app, "https://previous-year-question-p-15701-default-rtdb.firebaseio.com/?ns=previous-year-question-p-15701-default-rtdb");
 
 // For this app to work, you need to seed your Firebase Realtime Database.
 // Add a "questionPapers" node at the root with data in the following format.
