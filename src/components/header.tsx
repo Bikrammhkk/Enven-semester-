@@ -1,4 +1,4 @@
-import { MoreVertical, Instagram, MessageCircle } from 'lucide-react';
+import { MoreVertical, Instagram, MessageCircle, UserCog } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -51,6 +51,10 @@ export function Header() {
                     <Link href="https://www.instagram.com/bikram.m1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-3 text-base font-medium text-text-primary focus:bg-accent focus:text-primary rounded-lg cursor-pointer hover:bg-accent transition-colors">
                       <Instagram size={22} />
                       <span>Instagram</span>
+                    </Link>
+                    <Link href="https://admin-1rtw.vercel.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-3 text-base font-medium text-text-primary focus:bg-accent focus:text-primary rounded-lg cursor-pointer hover:bg-accent transition-colors">
+                      <UserCog size={22} />
+                      <span>Admin logging</span>
                     </Link>
                   </nav>
               </div>
