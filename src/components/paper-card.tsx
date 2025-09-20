@@ -28,14 +28,14 @@ export function PaperCard({ paper, index }: PaperCardProps) {
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-color bg-card text-primary">
         <FileText className="h-5 w-5" />
       </div>
-      <div className="flex-grow">
-        <strong className="text-base font-semibold text-text-primary">{paper.title || 'Untitled'}</strong>
+      <div className="flex-grow overflow-hidden">
+        <strong className="text-base font-semibold text-text-primary truncate">{paper.title || 'Untitled'}</strong>
         <div className="mt-0.5 text-sm text-text-muted">
           {paper.subject || 'N/A'} &bull; {paper.year || 'N/A'}
         </div>
       </div>
       <div className="text-right">
-          <Button asChild size="default" className="h-12 w-12 rounded-full p-0 sm:w-auto sm:px-5 sm:rounded-xl">
+          <Button asChild size="default" className="h-10 w-10 rounded-full p-0 sm:h-12 sm:w-auto sm:px-5 sm:rounded-xl">
               <a href={downloadUrl} download target="_blank" rel="noopener noreferrer">
                 <Download className="h-5 w-5" />
                 <span className="hidden sm:inline">Download</span>

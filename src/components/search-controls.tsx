@@ -65,7 +65,7 @@ export function SearchControls({
           </SelectContent>
         </Select>
         <Select value={selectedYear} onValueChange={setSelectedYear}>
-          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-[#f9fafb] text-base shadow-none transition-all focus:bg-white focus:shadow-md sm:w-[180px]" aria-label="Filter by year">
+          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-[#f9fafb] text-base shadow-none transition-all focus:bg-white focus:shadow-md sm:w-full" aria-label="Filter by year">
             <SelectValue placeholder="All years" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
@@ -77,7 +77,7 @@ export function SearchControls({
             ))}
           </SelectContent>
         </Select>
-        <Button variant="default" onClick={onRefresh} disabled={isRefreshing} className="h-12 rounded-xl text-base font-semibold sm:min-w-[120px]">
+        <Button variant="default" onClick={onRefresh} disabled={isRefreshing} className="h-12 rounded-xl text-base font-semibold w-full sm:w-auto sm:min-w-[120px]">
           Refresh
         </Button>
       </div>
