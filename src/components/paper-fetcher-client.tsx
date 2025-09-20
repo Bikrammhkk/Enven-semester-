@@ -43,10 +43,12 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
         );
       })
       .filter((paper) => {
-        return selectedYear === 'all' || paper.year === parseInt(selectedYear);
+        if (selectedYear === 'all') return true;
+        return paper.year === parseInt(selectedYear);
       })
       .filter((paper) => {
-        return selectedSubject === 'all' || paper.subject === selectedSubject;
+        if (selectedSubject === 'all') return true;
+        return paper.subject === selectedSubject;
       });
   }, [papers, searchQuery, selectedYear, selectedSubject]);
 
@@ -100,7 +102,7 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
         </div>
       </div>
       
-       <Button onClick={handleRefresh} disabled={isPending} className="fixed bottom-4 right-4 h-14 w-14 rounded-full p-0 shadow-lg sm:bottom-6 sm:right-6 sm:w-auto sm:px-6 sm:rounded-3xl hover:scale-105 hover:-translate-y-1 transform transition-all duration-200">
+       <Button onClick={handleRefresh} disabled={isPending} className="fixed bottom-4 right-4 h-14 w-14 rounded-full p-0 shadow-lg sm:bottom-6 sm:right-6 sm:w-auto sm:px-6 sm:rounded-3xl hover:scale-105 hover:-translate-y-1 transform transition-all duration-200 bg-primary text-primary-foreground hover:bg-primary/90">
          <RefreshCw className={`h-5 w-5 ${isPending ? "animate-spin" : ""}`} />
          <span className="hidden sm:inline-block sm:ml-2">Reset & View All</span>
        </Button>
