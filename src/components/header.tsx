@@ -23,6 +23,12 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-[300px] sm:w-[400px] p-0">
+            <SheetHeader className="sr-only">
+              <SheetTitle>Menu</SheetTitle>
+              <SheetDescription>
+                Sidebar menu with navigation links and user profile.
+              </SheetDescription>
+            </SheetHeader>
             <div className="flex flex-col h-full">
               <div className="p-6">
                 <div className="flex items-center gap-4">
