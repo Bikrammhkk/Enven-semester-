@@ -77,7 +77,7 @@ export function SearchControls({
             ))}
           </SelectContent>
         </Select>
-        <Button variant="secondary" onClick={onRefresh} disabled={isRefreshing} className="h-12 rounded-xl text-base font-semibold text-text-secondary sm:min-w-[120px]">
+        <Button variant="default" onClick={onRefresh} disabled={isRefreshing} className="h-12 rounded-xl text-base font-semibold sm:min-w-[120px]">
           Refresh
         </Button>
       </div>
