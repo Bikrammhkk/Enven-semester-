@@ -87,8 +87,8 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
             renderSkeletons()
           ) : filteredPapers.length > 0 ? (
             <div className="flex flex-col -my-1">
-              {filteredPapers.map((paper) => (
-                <PaperCard key={paper.id} paper={paper} />
+              {filteredPapers.map((paper, index) => (
+                <PaperCard key={paper.id} paper={paper} index={index} />
               ))}
             </div>
           ) : (

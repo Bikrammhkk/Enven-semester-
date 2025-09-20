@@ -4,6 +4,7 @@ import type { QuestionPaper } from "@/lib/types";
 
 type PaperCardProps = {
   paper: QuestionPaper;
+  index: number;
 };
 
 function convertDriveLink(link: string | undefined): string {
@@ -18,11 +19,12 @@ function convertDriveLink(link: string | undefined): string {
     return link;
 }
 
-export function PaperCard({ paper }: PaperCardProps) {
+export function PaperCard({ paper, index }: PaperCardProps) {
   const downloadUrl = convertDriveLink(paper.link);
+  const animationDelay = `${index * 50}ms`;
 
   return (
-    <div className="flex animate-fade-in-up items-center gap-4 rounded-2xl px-3 py-3 transition-all duration-200 hover:bg-accent">
+    <div className="flex animate-fade-in-up items-center gap-4 rounded-2xl px-3 py-3 transition-all duration-200 hover:bg-accent" style={{ animationDelay }}>
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-color bg-card text-primary">
         <FileText className="h-5 w-5" />
       </div>
