@@ -52,7 +52,7 @@ export function SearchControls({
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-          <SelectTrigger className="h-12 w-full rounded-xl border-border bg-input text-base shadow-inner transition-all focus:bg-background focus:shadow-md" aria-label="Filter by subject">
+          <SelectTrigger className="h-12 w-full rounded-xl border-border bg-input text-base shadow-inner transition-all duration-200 focus:bg-background focus:shadow-md" aria-label="Filter by subject">
             <SelectValue placeholder="All subjects" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
@@ -65,7 +65,7 @@ export function SearchControls({
           </SelectContent>
         </Select>
         <Select value={selectedYear} onValueChange={setSelectedYear}>
-          <SelectTrigger className="h-12 w-full rounded-xl border-border bg-input text-base shadow-inner transition-all focus:bg-background focus:shadow-md sm:w-full" aria-label="Filter by year">
+          <SelectTrigger className="h-12 w-full rounded-xl border-border bg-input text-base shadow-inner transition-all duration-200 focus:bg-background focus:shadow-md sm:w-full" aria-label="Filter by year">
             <SelectValue placeholder="All years" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
