@@ -1,18 +1,14 @@
 import { Header } from "@/components/header";
 import { PaperFetcherClient } from "@/components/paper-fetcher-client";
-import { fetchPapersAction } from "./actions";
-import { Button } from "@/components/ui/button";
 import { RefreshCw, Instagram, MessageCircle } from "lucide-react";
 import Link from 'next/link';
 
-export default async function Home() {
-  const initialPapers = await fetchPapersAction();
-
+export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col">
       <Header />
       <main className="container mx-auto max-w-5xl flex-1 px-4 sm:px-6 py-8">
-        <PaperFetcherClient initialPapers={initialPapers} />
+        <PaperFetcherClient />
         
         <div className="rounded-2xl border-none bg-card p-4 sm:p-7 text-sm text-text-secondary shadow-lg">
           <strong>How to download</strong>

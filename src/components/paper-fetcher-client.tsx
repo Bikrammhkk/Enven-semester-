@@ -1,35 +1,61 @@
 "use client";
 
-import { useState, useMemo, useTransition } from "react";
+import { useState, useMemo, useTransition, useEffect } from "react";
+import { getDatabase, ref, onValue } from "firebase/database";
 import type { QuestionPaper } from "@/lib/types";
 import { PaperCard } from "./paper-card";
 import { SearchControls } from "./search-controls";
-import { fetchPapersAction } from "@/app/actions";
 import { RefreshCw } from "lucide-react";
 import { Button } from "./ui/button";
+import { app } from "@/lib/firebase";
 
-type PaperFetcherClientProps = {
-  initialPapers: QuestionPaper[];
-};
-
-export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
-  const [papers, setPapers] = useState<QuestionPaper[]>(initialPapers);
+export function PaperFetcherClient() {
+  const [papers, setPapers] = useState<QuestionPaper[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedSubject, setSelectedSubject] = useState("all");
   const [isPending, startTransition] = useTransition();
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const db = getDatabase(app);
+    const papersRef = ref(db, 'papers');
+    
+    startTransition(() => {
+      setIsLoading(true);
+    });
+
+    const unsubscribe = onValue(papersRef, (snapshot) => {
+      const papersData = snapshot.val();
+      if (papersData) {
+        const papersArray: QuestionPaper[] = Object.keys(papersData).map(key => ({
+            id: key,
+            ...papersData[key]
+        })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        setPapers(papersArray);
+      } else {
+        setPapers([]);
+      }
+      setIsLoading(false);
+    }, (error) => {
+      console.error("Firebase onValue error:", error);
+      setIsLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const uniqueYears = useMemo(() => {
-    const allYears = initialPapers.map((p) => p.year).filter(Boolean);
+    const allYears = papers.map((p) => p.year).filter(Boolean);
     // @ts-ignore
     return [...new Set(allYears)].sort((a, b) => b - a);
-  }, [initialPapers]);
+  }, [papers]);
 
   const uniqueSubjects = useMemo(() => {
-    const allSubjects = initialPapers.map((p) => p.subject).filter(Boolean);
+    const allSubjects = papers.map((p) => p.subject).filter(Boolean);
     // @ts-ignore
     return [...new Set(allSubjects)].sort();
-  }, [initialPapers]);
+  }, [papers]);
 
   const filteredPapers = useMemo(() => {
     return papers
@@ -53,13 +79,9 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
   }, [papers, searchQuery, selectedYear, selectedSubject]);
 
   const handleRefresh = () => {
-    startTransition(async () => {
-      const newPapers = await fetchPapersAction();
-      setPapers(newPapers);
-      setSearchQuery("");
-      setSelectedYear("all");
-      setSelectedSubject("all");
-    });
+    setSearchQuery("");
+    setSelectedYear("all");
+    setSelectedSubject("all");
   };
 
   const renderSkeletons = () => (
@@ -85,7 +107,7 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
         />
 
         <div className="mt-6">
-          {isPending ? (
+          {isLoading ? (
             renderSkeletons()
           ) : filteredPapers.length > 0 ? (
             <div className="flex flex-col -my-1">
