@@ -56,7 +56,7 @@ export function SearchControls({
             <SelectValue placeholder="All subjects" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
-            <SelectItem value="">All subjects</SelectItem>
+            <SelectItem value="all">All subjects</SelectItem>
             {subjects.map((subject) => (
               <SelectItem key={subject} value={subject}>
                 {subject}
@@ -69,7 +69,7 @@ export function SearchControls({
             <SelectValue placeholder="All years" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
-            <SelectItem value="">All years</SelectItem>
+            <SelectItem value="all">All years</SelectItem>
             {years.map((year) => (
               <SelectItem key={year} value={String(year)}>
                 {year}

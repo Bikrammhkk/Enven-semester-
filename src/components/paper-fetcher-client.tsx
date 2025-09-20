@@ -15,8 +15,8 @@ type PaperFetcherClientProps = {
 export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
   const [papers, setPapers] = useState<QuestionPaper[]>(initialPapers);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedYear, setSelectedYear] = useState("");
-  const [selectedSubject, setSelectedSubject] = useState("");
+  const [selectedYear, setSelectedYear] = useState("all");
+  const [selectedSubject, setSelectedSubject] = useState("all");
   const [isPending, startTransition] = useTransition();
 
   const uniqueYears = useMemo(() => {
@@ -43,10 +43,10 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
         );
       })
       .filter((paper) => {
-        return !selectedYear || paper.year === parseInt(selectedYear);
+        return selectedYear === 'all' || paper.year === parseInt(selectedYear);
       })
       .filter((paper) => {
-        return !selectedSubject || paper.subject === selectedSubject;
+        return selectedSubject === 'all' || paper.subject === selectedSubject;
       });
   }, [papers, searchQuery, selectedYear, selectedSubject]);
 
@@ -55,8 +55,8 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
       const newPapers = await fetchPapersAction();
       setPapers(newPapers);
       setSearchQuery("");
-      setSelectedYear("");
-      setSelectedSubject("");
+      setSelectedYear("all");
+      setSelectedSubject("all");
     });
   };
 
