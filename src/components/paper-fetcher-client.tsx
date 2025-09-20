@@ -102,7 +102,7 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
         </div>
       </div>
       
-       <Button onClick={handleRefresh} disabled={isPending} className="fixed bottom-4 right-4 h-14 w-14 rounded-full p-0 shadow-lg sm:bottom-6 sm:right-6 sm:w-auto sm:px-6 sm:rounded-3xl hover:scale-105 hover:-translate-y-1 transform transition-all duration-200 bg-primary text-primary-foreground hover:bg-primary/90">
+       <Button onClick={handleRefresh} disabled={isPending} className="fixed bottom-4 right-4 h-14 w-14 rounded-full p-0 shadow-lg sm:bottom-6 sm:right-6 sm:w-auto sm:px-6 sm:rounded-3xl hover:scale-105 hover:-translate-y-1 transform transition-all duration-200 btn-gradient text-primary-foreground hover:opacity-90">
          <RefreshCw className={`h-5 w-5 ${isPending ? "animate-spin" : ""}`} />
          <span className="hidden sm:inline-block sm:ml-2">Reset & View All</span>
        </Button>

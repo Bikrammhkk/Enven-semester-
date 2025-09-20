@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search, RotateCw } from "lucide-react";
+import { Search } from "lucide-react";
 
 type SearchControlsProps = {
   searchQuery: string;
@@ -20,7 +20,7 @@ type SearchControlsProps = {
   setSelectedSubject: (subject: string) => void;
   onRefresh: () => void;
   isRefreshing: boolean;
-  years: number[];
+  years: (string | number)[];
   subjects: string[];
 };
 
@@ -44,7 +44,7 @@ export function SearchControls({
         <Input
           type="search"
           placeholder="Search by title, subject, or year"
-          className="h-12 rounded-xl border-border-color bg-[#f9fafb] pl-12 text-base shadow-none transition-all focus:bg-white focus:shadow-md"
+          className="h-12 rounded-xl border-border-color bg-input pl-12 text-base shadow-none transition-all focus:bg-background focus:shadow-md"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           aria-label="Search papers"
@@ -52,7 +52,7 @@ export function SearchControls({
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-[#f9fafb] text-base shadow-none transition-all focus:bg-white focus:shadow-md" aria-label="Filter by subject">
+          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-input text-base shadow-none transition-all focus:bg-background focus:shadow-md" aria-label="Filter by subject">
             <SelectValue placeholder="All subjects" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
@@ -65,7 +65,7 @@ export function SearchControls({
           </SelectContent>
         </Select>
         <Select value={selectedYear} onValueChange={setSelectedYear}>
-          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-[#f9fafb] text-base shadow-none transition-all focus:bg-white focus:shadow-md sm:w-full" aria-label="Filter by year">
+          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-input text-base shadow-none transition-all focus:bg-background focus:shadow-md sm:w-full" aria-label="Filter by year">
             <SelectValue placeholder="All years" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
