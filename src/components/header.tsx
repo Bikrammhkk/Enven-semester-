@@ -24,11 +24,11 @@ export function Header() {
           <DropdownMenuContent className="w-56 rounded-xl border-border bg-card shadow-lg" align="start">
               <div className="flex items-center gap-3 p-2.5">
                   <Avatar>
-                      <AvatarImage src="https://i.ibb.co/cSPH2pTn/1758115269050.png" alt="Bikram Das" />
-                      <AvatarFallback>BD</AvatarFallback>
+                      <AvatarImage src="https://i.ibb.co/cSPH2pTn/1758115269050.png" alt="Bikram" />
+                      <AvatarFallback>B</AvatarFallback>
                   </Avatar>
                   <div>
-                      <p className="font-semibold text-text-primary">Bikram Das</p>
+                      <p className="font-semibold text-text-primary">Bikram</p>
                   </div>
               </div>
               <DropdownMenuSeparator />
