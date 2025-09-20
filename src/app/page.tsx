@@ -2,7 +2,7 @@ import { Header } from "@/components/header";
 import { PaperFetcherClient } from "@/components/paper-fetcher-client";
 import { fetchPapersAction } from "./actions";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Phone, MessageCircle } from "lucide-react";
+import { RefreshCw, Instagram, MessageCircle } from "lucide-react";
 import Link from 'next/link';
 
 export default async function Home() {
@@ -24,12 +24,14 @@ export default async function Home() {
       
       <footer className="mt-6 border-t border-border-color py-8 text-center text-sm text-text-muted">
         <div className="mb-3 flex items-center justify-center gap-4">
-            <Link href="https://wa.me/919954487795" target="_blank" rel="noopener noreferrer" className="font-medium text-text-secondary transition-colors hover:text-primary hover:underline">
-                WhatsApp
+            <Link href="https://wa.me/919954487795" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-medium text-text-secondary transition-colors hover:text-primary hover:underline">
+                <MessageCircle size={18} />
+                <span>WhatsApp</span>
             </Link>
             <span>&bull;</span>
-            <Link href="https://www.instagram.com/bikram.m1" target="_blank" rel="noopener noreferrer" className="font-medium text-text-secondary transition-colors hover:text-primary hover:underline">
-                Instagram
+            <Link href="https://www.instagram.com/bikram.m1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-medium text-text-secondary transition-colors hover:text-primary hover:underline">
+                <Instagram size={18} />
+                <span>Instagram</span>
             </Link>
         </div>
         <p className="m-0">Developed by Bikram</p>
