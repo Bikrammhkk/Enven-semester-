@@ -4,9 +4,11 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Button } from './ui/button';
 import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 export function Header() {
   return (
@@ -20,6 +22,16 @@ export function Header() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56 rounded-xl border-border bg-card shadow-lg" align="start">
+              <div className="flex items-center gap-3 p-2.5">
+                  <Avatar>
+                      <AvatarImage src="https://i.ibb.co/cSPH2pTn/1758115269050.png" alt="Bikram Das" />
+                      <AvatarFallback>BD</AvatarFallback>
+                  </Avatar>
+                  <div>
+                      <p className="font-semibold text-text-primary">Bikram Das</p>
+                  </div>
+              </div>
+              <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                   <Link href="https://wa.me/919954487795" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-2.5 text-sm font-medium text-text-primary focus:bg-accent focus:text-primary rounded-lg cursor-pointer">
                     <MessageCircle size={20} />
