@@ -17,7 +17,7 @@ export function Header() {
         
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 hover:bg-accent">
+            <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 hover:bg-accent transition-all duration-200 hover:scale-110 active:scale-95">
                 <MoreVertical className="h-6 w-6 text-text-secondary" />
             </Button>
           </DropdownMenuTrigger>

@@ -35,7 +35,7 @@ export function PaperCard({ paper, index }: PaperCardProps) {
         </div>
       </div>
       <div className="text-right">
-          <Button asChild size="default" variant="default" className="h-10 w-10 rounded-full p-0 sm:h-12 sm:w-auto sm:px-5 sm:rounded-xl hover:opacity-90">
+          <Button asChild size="default" variant="default" className="h-10 w-10 rounded-full p-0 transition-all duration-200 hover:scale-105 active:scale-95 sm:h-12 sm:w-auto sm:px-5 sm:rounded-xl hover:opacity-90">
               <a href={downloadUrl} download target="_blank" rel="noopener noreferrer">
                 <Download className="h-5 w-5" />
                 <span className="hidden sm:inline">Download</span>
