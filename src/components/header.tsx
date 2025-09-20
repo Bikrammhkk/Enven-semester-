@@ -38,6 +38,7 @@ export function Header() {
                     </Avatar>
                     <div>
                         <p className="text-xl font-semibold text-text-primary">Bikram</p>
+                        <p className="text-sm text-text-muted">shomdas165@gmail.com</p>
                     </div>
                 </div>
               </div>
