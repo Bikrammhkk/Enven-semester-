@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'PaperFetcher',
+  title: 'Previous Year Papers — Students',
   description: 'Find and download previous year question papers easily.',
 };
 
@@ -22,7 +22,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased">
+      <body className="font-body bg-bg-main text-text-primary antialiased">
         {children}
         <Toaster />
       </body>

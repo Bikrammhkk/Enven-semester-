@@ -38,25 +38,25 @@ export function SearchControls({
 }: SearchControlsProps) {
 
   return (
-    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-3">
       <div className="relative flex-grow">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-text-muted" />
         <Input
           type="search"
-          placeholder="Search by subject, year, or title..."
-          className="pl-10 h-11"
+          placeholder="Search by title, subject, or year"
+          className="h-12 rounded-xl border-border-color bg-[#f9fafb] pl-12 text-base shadow-none transition-all focus:bg-white focus:shadow-md"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           aria-label="Search papers"
         />
       </div>
-      <div className="flex gap-2 sm:gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-          <SelectTrigger className="w-full sm:w-[180px] h-11" aria-label="Filter by subject">
-            <SelectValue placeholder="All Subjects" />
+          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-[#f9fafb] text-base shadow-none transition-all focus:bg-white focus:shadow-md" aria-label="Filter by subject">
+            <SelectValue placeholder="All subjects" />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Subjects</SelectItem>
+          <SelectContent className="rounded-xl">
+            <SelectItem value="">All subjects</SelectItem>
             {subjects.map((subject) => (
               <SelectItem key={subject} value={subject}>
                 {subject}
@@ -65,11 +65,11 @@ export function SearchControls({
           </SelectContent>
         </Select>
         <Select value={selectedYear} onValueChange={setSelectedYear}>
-          <SelectTrigger className="w-full sm:w-[150px] h-11" aria-label="Filter by year">
-            <SelectValue placeholder="All Years" />
+          <SelectTrigger className="h-12 w-full rounded-xl border-border-color bg-[#f9fafb] text-base shadow-none transition-all focus:bg-white focus:shadow-md sm:w-[180px]" aria-label="Filter by year">
+            <SelectValue placeholder="All years" />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Years</SelectItem>
+          <SelectContent className="rounded-xl">
+            <SelectItem value="">All years</SelectItem>
             {years.map((year) => (
               <SelectItem key={year} value={String(year)}>
                 {year}
@@ -77,9 +77,8 @@ export function SearchControls({
             ))}
           </SelectContent>
         </Select>
-        <Button variant="outline" size="icon" onClick={onRefresh} disabled={isRefreshing} className="h-11 w-11 shrink-0">
-          <RotateCw className={`h-5 w-5 ${isRefreshing ? "animate-spin" : ""}`} />
-          <span className="sr-only">Refresh</span>
+        <Button variant="secondary" onClick={onRefresh} disabled={isRefreshing} className="h-12 rounded-xl text-base font-semibold text-text-secondary sm:min-w-[120px]">
+          Refresh
         </Button>
       </div>
     </div>

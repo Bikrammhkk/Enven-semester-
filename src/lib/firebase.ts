@@ -1,5 +1,4 @@
 import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
-import { getDatabase, ref, get } from "firebase/database";
 import type { QuestionPaper } from "@/lib/types";
 
 const firebaseConfig = {
@@ -19,27 +18,10 @@ if (!getApps().length) {
     app = getApps()[0];
 }
 
-// For this app to work, you need to seed your Firebase Realtime Database.
-// Add a "questionPapers" node at the root with data in the following format.
-// Also, place a PDF file (e.g., 'mock-paper.pdf') in the '/public' directory of your project.
-/*
-{
-  "questionPapers": {
-    "cs2023": { "title": "Computer Science Mid-Term", "subject": "Computer Science", "year": 2023, "downloadUrl": "/mock-paper.pdf" },
-    "ma2023": { "title": "Mathematics Final", "subject": "Mathematics", "year": 2023, "downloadUrl": "/mock-paper.pdf" },
-    "ph2022": { "title": "Physics I", "subject": "Physics", "year": 2022, "downloadUrl": "/mock-paper.pdf" },
-    "ch2022": { "title": "Chemistry Annual", "subject": "Chemistry", "year": 2022, "downloadUrl": "/mock-paper.pdf" },
-    "bi2021": { "title": "Biology Prelims", "subject": "Biology", "year": 2021, "downloadUrl": "/mock-paper.pdf" },
-    "cs2021": { "title": "Data Structures", "subject": "Computer Science", "year": 2021, "downloadUrl": "/mock-paper.pdf" },
-    "ma2022": { "title": "Calculus II", "subject": "Mathematics", "year": 2022, "downloadUrl": "/mock-paper.pdf" },
-    "ph2023": { "title": "Quantum Mechanics", "subject": "Physics", "year": 2023, "downloadUrl": "/mock-paper.pdf" }
-  }
-}
-*/
-
+// Data is fetched from the `papers` node now.
 export async function getQuestionPapers(): Promise<QuestionPaper[]> {
     try {
-        const response = await fetch(`${firebaseConfig.databaseURL}/questionPapers.json`);
+        const response = await fetch(`${firebaseConfig.databaseURL}/papers.json`);
         if (!response.ok) {
             throw new Error('Failed to fetch data from Firebase.');
         }
@@ -49,7 +31,7 @@ export async function getQuestionPapers(): Promise<QuestionPaper[]> {
             const papersArray: QuestionPaper[] = Object.keys(papersData).map(key => ({
                 id: key,
                 ...papersData[key]
-            }));
+            })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             return papersArray;
         } else {
             console.log("No data available in Firebase. Please seed the database.");

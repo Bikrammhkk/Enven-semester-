@@ -5,10 +5,8 @@ import type { QuestionPaper } from "@/lib/types";
 import { PaperCard } from "./paper-card";
 import { SearchControls } from "./search-controls";
 import { fetchPapersAction } from "@/app/actions";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Frown } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Card, CardFooter, CardHeader } from "@/components/ui/card";
+import { Frown, RefreshCw } from "lucide-react";
+import { Button } from "./ui/button";
 
 type PaperFetcherClientProps = {
   initialPapers: QuestionPaper[];
@@ -17,35 +15,38 @@ type PaperFetcherClientProps = {
 export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
   const [papers, setPapers] = useState<QuestionPaper[]>(initialPapers);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedYear, setSelectedYear] = useState("all");
-  const [selectedSubject, setSelectedSubject] = useState("all");
+  const [selectedYear, setSelectedYear] = useState("");
+  const [selectedSubject, setSelectedSubject] = useState("");
   const [isPending, startTransition] = useTransition();
 
   const uniqueYears = useMemo(() => {
-    const allYears = initialPapers.map((p) => p.year);
+    const allYears = initialPapers.map((p) => p.year).filter(Boolean);
+    // @ts-ignore
     return [...new Set(allYears)].sort((a, b) => b - a);
   }, [initialPapers]);
 
   const uniqueSubjects = useMemo(() => {
-    const allSubjects = initialPapers.map((p) => p.subject);
+    const allSubjects = initialPapers.map((p) => p.subject).filter(Boolean);
+    // @ts-ignore
     return [...new Set(allSubjects)].sort();
   }, [initialPapers]);
 
   const filteredPapers = useMemo(() => {
     return papers
       .filter((paper) => {
-        const query = searchQuery.toLowerCase();
+        const query = searchQuery.toLowerCase().trim();
+        if (!query) return true;
         return (
-          paper.title.toLowerCase().includes(query) ||
-          paper.subject.toLowerCase().includes(query) ||
+          paper.title?.toLowerCase().includes(query) ||
+          paper.subject?.toLowerCase().includes(query) ||
           String(paper.year).includes(query)
         );
       })
       .filter((paper) => {
-        return selectedYear === "all" || paper.year === parseInt(selectedYear);
+        return !selectedYear || paper.year === parseInt(selectedYear);
       })
       .filter((paper) => {
-        return selectedSubject === "all" || paper.subject === selectedSubject;
+        return !selectedSubject || paper.subject === selectedSubject;
       });
   }, [papers, searchQuery, selectedYear, selectedSubject]);
 
@@ -54,64 +55,55 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
       const newPapers = await fetchPapersAction();
       setPapers(newPapers);
       setSearchQuery("");
-      setSelectedYear("all");
-      setSelectedSubject("all");
+      setSelectedYear("");
+      setSelectedSubject("");
     });
   };
-  
+
   const renderSkeletons = () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <Card key={i}>
-            <CardHeader className="flex-row items-start gap-4 space-y-0">
-                <Skeleton className="h-12 w-12 rounded-lg shrink-0" />
-                <div className="space-y-2 w-full">
-                    <Skeleton className="h-5 w-4/5" />
-                    <Skeleton className="h-4 w-3/5" />
-                </div>
-            </CardHeader>
-            <CardFooter>
-                <Skeleton className="h-10 w-full" />
-            </CardFooter>
-        </Card>
-      ))}
+    <div className="flex justify-center items-center py-16">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-accent border-t-primary" />
     </div>
   );
 
   return (
     <>
-      <SearchControls
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        selectedYear={selectedYear}
-        setSelectedYear={setSelectedYear}
-        selectedSubject={selectedSubject}
-        setSelectedSubject={setSelectedSubject}
-        onRefresh={handleRefresh}
-        isRefreshing={isPending}
-        years={uniqueYears}
-        subjects={uniqueSubjects}
-      />
+      <div className="mb-6 rounded-2xl border border-border-color bg-card p-7 shadow-md">
+        <SearchControls
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          selectedYear={selectedYear}
+          setSelectedYear={setSelectedYear}
+          selectedSubject={selectedSubject}
+          setSelectedSubject={setSelectedSubject}
+          onRefresh={handleRefresh}
+          isRefreshing={isPending}
+          years={uniqueYears}
+          subjects={uniqueSubjects}
+        />
 
-      {isPending ? (
-        renderSkeletons()
-      ) : filteredPapers.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredPapers.map((paper) => (
-            <PaperCard key={paper.id} paper={paper} />
-          ))}
+        <div className="mt-6">
+          {isPending ? (
+            renderSkeletons()
+          ) : filteredPapers.length > 0 ? (
+            <div className="flex flex-col -my-1">
+              {filteredPapers.map((paper) => (
+                <PaperCard key={paper.id} paper={paper} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-16 px-10 text-text-muted">
+                <h3 className="text-lg font-semibold text-text-primary">No Matching Papers Found</h3>
+                <p className="mt-2">Try adjusting your search or filter criteria.</p>
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="flex justify-center items-center py-20">
-            <Alert className="max-w-md">
-              <Frown className="h-4 w-4" />
-              <AlertTitle>No Papers Found</AlertTitle>
-              <AlertDescription>
-                No question papers match your current search and filter criteria. Try adjusting your search or refreshing the list.
-              </AlertDescription>
-            </Alert>
-        </div>
-      )}
+      </div>
+      
+       <Button onClick={handleRefresh} disabled={isPending} className="fixed bottom-6 right-6 h-14 w-14 rounded-full p-0 shadow-lg sm:w-auto sm:px-6 sm:rounded-3xl hover:scale-105 hover:-translate-y-1 transform transition-all duration-200">
+         <RefreshCw className={`h-5 w-5 ${isPending ? "animate-spin" : ""}`} />
+         <span className="hidden sm:inline-block sm:ml-2">Reset & View All</span>
+       </Button>
     </>
   );
 }
