@@ -39,7 +39,7 @@ if (!getApps().length) {
 
 export async function getQuestionPapers(): Promise<QuestionPaper[]> {
     try {
-        const response = await fetch(`${firebaseConfig.databaseURL}/questionPapers.json?print=pretty`);
+        const response = await fetch(`${firebaseConfig.databaseURL}/questionPapers.json`);
         if (!response.ok) {
             throw new Error('Failed to fetch data from Firebase.');
         }
