@@ -19,8 +19,6 @@ if (!getApps().length) {
     app = getApps()[0];
 }
 
-const db = getDatabase(app, "https://previous-year-question-p-15701-default-rtdb.firebaseio.com/?ns=previous-year-question-p-15701-default-rtdb");
-
 // For this app to work, you need to seed your Firebase Realtime Database.
 // Add a "questionPapers" node at the root with data in the following format.
 // Also, place a PDF file (e.g., 'mock-paper.pdf') in the '/public' directory of your project.
@@ -41,10 +39,13 @@ const db = getDatabase(app, "https://previous-year-question-p-15701-default-rtdb
 
 export async function getQuestionPapers(): Promise<QuestionPaper[]> {
     try {
-        const papersRef = ref(db, 'questionPapers');
-        const snapshot = await get(papersRef);
-        if (snapshot.exists()) {
-            const papersData = snapshot.val();
+        const response = await fetch(`${firebaseConfig.databaseURL}/questionPapers.json?print=pretty`);
+        if (!response.ok) {
+            throw new Error('Failed to fetch data from Firebase.');
+        }
+        const papersData = await response.json();
+
+        if (papersData) {
             const papersArray: QuestionPaper[] = Object.keys(papersData).map(key => ({
                 id: key,
                 ...papersData[key]
