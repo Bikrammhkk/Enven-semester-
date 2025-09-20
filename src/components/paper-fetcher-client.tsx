@@ -94,7 +94,7 @@ export function PaperFetcherClient({ initialPapers }: PaperFetcherClientProps) {
           ) : (
             <div className="text-center py-16 px-10 text-text-muted">
                 <h3 className="text-lg font-semibold text-text-primary">No Matching Papers Found</h3>
-                <p className="mt-2">Try adjusting your search or filter criteria.</p>
+                <p className="mt-2">The paper you are looking for is not yet available.</p>
             </div>
           )}
         </div>
